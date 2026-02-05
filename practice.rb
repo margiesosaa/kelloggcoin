@@ -27,3 +27,27 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+
+balances = {}
+
+blockchain.each do |transaction|
+  from_user = transaction["from_user"]
+  to_user   = transaction["to_user"]
+  amount    = transaction["amount"]
+
+  # Initialize sender balance if needed
+  if from_user != nil
+    if balances[from_user] == nil
+      balances[from_user] = 0
+    end
+    balances[from_user] = balances[from_user] - amount
+  end
+
+  # Initialize receiver balance if needed
+  if balances[to_user] == nil
+    balances[to_user] = 0
+  end
+  balances[to_user] = balances[to_user] + amount
+end
+
+balances.each { |user, balance| name = user.capitalize;  puts name + "'s KelloggCoin balance is " + balance.to_s }
